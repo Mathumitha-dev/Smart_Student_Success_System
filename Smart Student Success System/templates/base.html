@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Smart Student Success System</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+	<style>
+		@media print { .no-print { display: none !important; } }
+	</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="{{ url_for('main.home') }}">S4</a>
+		<div class="collapse navbar-collapse">
+			<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+				{% if current_user.is_authenticated and current_user.role == 'teacher' %}
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.teacher_dashboard') }}">Dashboard</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.upload_students') }}">Upload Students</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.upload_courses') }}">Upload Courses</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.reports') }}">Reports</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.edit_teacher_profile') }}">Edit Profile</a></li>
+				{% elif current_user.is_authenticated and current_user.role == 'student' %}
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.student_dashboard') }}">Dashboard</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.edit_student_profile') }}">Edit Profile</a></li>
+				{% endif %}
+			</ul>
+			<ul class="navbar-nav">
+				{% if current_user.is_authenticated %}
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.logout') }}">Logout</a></li>
+				{% else %}
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.login') }}">Login</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ url_for('main.register') }}">Register</a></li>
+				{% endif %}
+			</ul>
+		</div>
+	</div>
+</nav>
+<div class="container">
+	{% with messages = get_flashed_messages(with_categories=true) %}
+	  {% if messages %}
+		<div class="no-print">
+			{% for category, message in messages %}
+			<div class="alert alert-{{ category }}">{{ message }}</div>
+			{% endfor %}
+		</div>
+	  {% endif %}
+	{% endwith %}
+	{% block content %}{% endblock %}
+</div>
+</body>
+</html>

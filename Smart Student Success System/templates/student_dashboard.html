@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Student Dashboard</h2>
+        <p>Welcome, {{ current_user.name }}!</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">My Profile</h5>
+                <a href="{{ url_for('main.edit_student_profile') }}" class="btn btn-sm btn-primary">Edit Profile</a>
+            </div>
+            <div class="card-body">
+                {% if student %}
+                <p><strong>Roll Number:</strong> {{ student.roll or 'Not set' }}</p>
+                <p><strong>Year of Study:</strong> {{ student.year_of_study or 'Not set' }}</p>
+                <p><strong>CGPA:</strong> {{ student.cgpa or 'Not set' }}</p>
+                <p><strong>Technical Skills:</strong> {{ student.technical_skills_raw or 'Not set' }}</p>
+                <p><strong>Communication:</strong> {{ student.comm or 'Not set' }}</p>
+                <p><strong>Teamwork:</strong> {{ student.teamwork or 'Not set' }}</p>
+                <p><strong>Leadership:</strong> {{ student.leadership or 'Not set' }}</p>
+                <p><strong>Career Plan:</strong> {{ student.career_plan or 'Not set' }}</p>
+                {% else %}
+                <p>Student profile not found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>My Teams & Members</h5>
+            </div>
+            <div class="card-body">
+                {% if teams %}
+                    {% for team in teams %}
+                    <div class="mb-3">
+                        <h6 class="text-primary">{{ team.name }}</h6>
+                        <ul class="list-group list-group-flush">
+                            {% for member in team_members[team.id] %}
+                            <li class="list-group-item">
+                                <strong>{{ member.user.name }}</strong> ({{ member.roll }})
+                                <br><small>Year: {{ member.year_of_study }} | CGPA: {{ member.cgpa }}</small>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p>You are not assigned to any teams yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .courses-section {
+        background: #f8f9fa;
+        padding: 30px 0;
+        margin-top: 30px;
+    }
+    .course-card {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    .course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        border-color: #0056d2;
+    }
+    .course-thumbnail {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #0056d2 0%, #00c6ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 56px;
+        font-weight: bold;
+        position: relative;
+    }
+    .course-type-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255,255,255,0.9);
+        color: #0056d2;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .course-body {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .course-provider-logo {
+        font-size: 12px;
+        color: #0056d2;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .course-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        min-height: 50px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .course-intro {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 60px;
+    }
+    .course-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    .course-rating {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #f39c12;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .course-viewers {
+        font-size: 12px;
+        color: #666;
+    }
+    .course-duration {
+        font-size: 12px;
+        color: #666;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .course-category-tag {
+        display: inline-block;
+        background: #e8f4f8;
+        color: #0056d2;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    .skills-section {
+        margin-bottom: 15px;
+    }
+    .skills-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    .skill-badge {
+        display: inline-block;
+        background: #f0f0f0;
+        color: #333;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin: 3px;
+        border: 1px solid #ddd;
+    }
+    .skill-gap-section {
+        background: #fff3cd;
+        border-left: 3px solid #ffc107;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+    .skill-gap-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #856404;
+        margin-bottom: 5px;
+    }
+    .skill-gap-badge {
+        display: inline-block;
+        background: #fff;
+        color: #856404;
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 10px;
+        margin: 2px;
+        border: 1px solid #ffc107;
+    }
+    .enroll-btn {
+        width: 100%;
+        background: #0056d2;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: 700;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: all 0.2s;
+        margin-top: auto;
+    }
+    .enroll-btn:hover {
+        background: #003d99;
+        color: white;
+        transform: scale(1.02);
+    }
+    .instructors-info {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+    .section-subtitle {
+        font-size: 16px;
+        color: #666;
+    }
+</style>
+
+<div class="courses-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Recommended Courses for You</h2>
+            <p class="section-subtitle">Personalized learning paths based on your career goals and skill profile</p>
+        </div>
+        
+        {% if recommended_courses %}
+        <div class="row">
+            {% for course in recommended_courses %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="course-card">
+                    <div class="course-thumbnail" style="background: linear-gradient(135deg, {{ ['#0056d2, #00c6ff', '#667eea, #764ba2', '#f093fb, #f5576c', '#4facfe, #00f2fe', '#43e97b, #38f9d7', '#fa709a, #fee140'][loop.index0 % 6] }});">
+                        {{ course.title[0:1].upper() }}
+                        {% if course.course_type %}
+                        <span class="course-type-badge">{{ course.course_type }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="course-body">
+                        {% if course.site %}
+                        <div class="course-provider-logo">{{ course.site }}</div>
+                        {% endif %}
+                        
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        
+                        {% if course.short_intro %}
+                        <p class="course-intro">{{ course.short_intro }}</p>
+                        {% endif %}
+                        
+                        <div class="course-meta-row">
+                            {% if course.rating %}
+                            <div class="course-rating">
+                                <span>⭐ {{ "%.1f"|format(course.rating) }}</span>
+                            </div>
+                            {% endif %}
+                            {% if course.num_viewers %}
+                            <div class="course-viewers">
+                                👥 {{ "{:,}".format(course.num_viewers) }} learners
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if course.duration %}
+                        <div class="course-duration">
+                            <span>⏱️</span>
+                            <span>{{ course.duration }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if course.category %}
+                        <div class="course-category-tag">{{ course.category }}</div>
+                        {% endif %}
+                        
+                        {% if course.skills %}
+                        <div class="skills-section">
+                            <div class="skills-label">Skills you'll gain:</div>
+                            <div>
+                                {% set skills_list = course.skills.split(',')[:4] %}
+                                {% for skill in skills_list %}
+                                <span class="skill-badge">{{ skill.strip() }}</span>
+                                {% endfor %}
+                                {% if course.skills.split(',')|length > 4 %}
+                                <span class="skill-badge">+{{ course.skills.split(',')|length - 4 }} more</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if student and student.technical_skills_raw %}
+                        {% set student_skills_lower = student.technical_skills_raw.lower().split(',') %}
+                        {% set course_skills_lower = course.skills.lower().split(',') if course.skills else [] %}
+                        {% set skill_gaps = [] %}
+                        {% for cs in course_skills_lower[:5] %}
+                            {% set cs_stripped = cs.strip() %}
+                            {% set is_gap = true %}
+                            {% for ss in student_skills_lower %}
+                                {% if ss.strip() in cs_stripped or cs_stripped in ss.strip() %}
+                                    {% set is_gap = false %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if is_gap and cs_stripped|length > 3 %}
+                                {% set _ = skill_gaps.append(cs_stripped) %}
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if skill_gaps %}
+                        <div class="skill-gap-section">
+                            <div class="skill-gap-label">💡 Skills to develop:</div>
+                            <div>
+                                {% for gap in skill_gaps[:3] %}
+                                <span class="skill-gap-badge">{{ gap|title }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                        
+                        {% if course.instructors %}
+                        <div class="instructors-info">
+                            <strong>Instructors:</strong> {{ course.instructors[:50] }}{% if course.instructors|length > 50 %}...{% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        {% if course.url %}
+                        <a href="{{ course.url }}" target="_blank" class="enroll-btn">
+                            Enroll Now
+                        </a>
+                        {% else %}
+                        <button class="enroll-btn" disabled style="background: #ccc; cursor: not-allowed;">
+                            Link Not Available
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center" style="max-width: 600px; margin: 0 auto;">
+            <h5>📚 No course recommendations available</h5>
+            <p>Update your <strong>Technical Skills</strong> and <strong>Career Plan</strong> to get personalized course recommendations!</p>
+            <a href="{{ url_for('main.edit_student_profile') }}" class="btn btn-primary mt-3">Update My Profile</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

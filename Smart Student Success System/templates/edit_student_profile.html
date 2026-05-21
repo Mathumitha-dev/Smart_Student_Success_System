@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Edit Student Profile</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ current_user.name }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="year_of_study" class="form-label">Year of Study</label>
+                                <input type="number" class="form-control" id="year_of_study" name="year_of_study" value="{{ student.year_of_study or '' }}" min="1" max="4">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="cgpa" class="form-label">CGPA</label>
+                                <input type="number" class="form-control" id="cgpa" name="cgpa" value="{{ student.cgpa or '' }}" step="0.01" min="0" max="10">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="technical_skills" class="form-label">Technical Skills</label>
+                                <input type="text" class="form-control" id="technical_skills" name="technical_skills" value="{{ student.technical_skills_raw or '' }}" placeholder="e.g., Python, JavaScript, SQL">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="comm" class="form-label">Communication</label>
+                                <select class="form-select" id="comm" name="comm">
+                                    <option value="0" {% if student.comm == 0 %}selected{% endif %}>Not Set</option>
+                                    <option value="1" {% if student.comm == 1 %}selected{% endif %}>Beginner</option>
+                                    <option value="2" {% if student.comm == 2 %}selected{% endif %}>Intermediate</option>
+                                    <option value="3" {% if student.comm == 3 %}selected{% endif %}>Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="teamwork" class="form-label">Team Work</label>
+                                <select class="form-select" id="teamwork" name="teamwork">
+                                    <option value="0" {% if student.teamwork == 0 %}selected{% endif %}>Not Set</option>
+                                    <option value="1" {% if student.teamwork == 1 %}selected{% endif %}>Beginner</option>
+                                    <option value="2" {% if student.teamwork == 2 %}selected{% endif %}>Intermediate</option>
+                                    <option value="3" {% if student.teamwork == 3 %}selected{% endif %}>Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="leadership" class="form-label">Leadership</label>
+                                <select class="form-select" id="leadership" name="leadership">
+                                    <option value="0" {% if student.leadership == 0 %}selected{% endif %}>Not Set</option>
+                                    <option value="1" {% if student.leadership == 1 %}selected{% endif %}>Beginner</option>
+                                    <option value="2" {% if student.leadership == 2 %}selected{% endif %}>Intermediate</option>
+                                    <option value="3" {% if student.leadership == 3 %}selected{% endif %}>Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="career_plan" class="form-label">Career Plan</label>
+                        <input type="text" class="form-control" id="career_plan" name="career_plan" value="{{ student.career_plan or '' }}" placeholder="e.g., Software Engineer, Data Scientist">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="experiences" class="form-label">Experiences</label>
+                        <textarea class="form-control" id="experiences" name="experiences" rows="3" placeholder="Describe your experiences, projects, internships, etc.">{{ student.experiences or '' }}</textarea>
+                    </div>
+                    
+                    <hr>
+                    <h6>Change Password</h6>
+                    <div class="mb-3">
+                        <label for="current_password" class="form-label">Current Password</label>
+                        <input type="password" class="form-control" id="current_password" name="current_password" placeholder="Enter current password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="new_password" class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="new_password" name="new_password" placeholder="Enter new password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

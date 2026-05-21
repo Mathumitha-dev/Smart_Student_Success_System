@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .card-header {
+            background-color: white !important;
+            border: none !important;
+        }
+    }
+</style>
+
+<div class="row no-print">
+    <div class="col-md-12">
+        <h2>Reports & Analytics</h2>
+    </div>
+</div>
+
+<div class="row no-print">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <h2 class="text-primary">{{ students|length }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Teams</h5>
+                <h2 class="text-success">{{ teams|length }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Courses</h5>
+                <h2 class="text-info">{{ courses|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 no-print">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Skill Distribution</h5>
+            </div>
+            <div class="card-body">
+                {% if students %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Skill Level</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Beginner (0-3)</td>
+                                <td>{{ beginner_count }}</td>
+                                <td>{{ "%.1f"|format((beginner_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Intermediate (4-6)</td>
+                                <td>{{ intermediate_count }}</td>
+                                <td>{{ "%.1f"|format((intermediate_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Advanced (7-9)</td>
+                                <td>{{ advanced_count }}</td>
+                                <td>{{ "%.1f"|format((advanced_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>No students data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>CGPA Distribution</h5>
+            </div>
+            <div class="card-body">
+                {% if students %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>CGPA Range</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Excellent (8.0+)</td>
+                                <td>{{ excellent_count }}</td>
+                                <td>{{ "%.1f"|format((excellent_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Good (6.0-7.9)</td>
+                                <td>{{ good_count }}</td>
+                                <td>{{ "%.1f"|format((good_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Average (4.0-5.9)</td>
+                                <td>{{ average_count }}</td>
+                                <td>{{ "%.1f"|format((average_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Below Average (<4.0)</td>
+                                <td>{{ below_average_count }}</td>
+                                <td>{{ "%.1f"|format((below_average_count / students|length) * 100) if students|length > 0 else 0 }}%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>No students data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Team Performance Analysis</h5>
+            </div>
+            <div class="card-body">
+                {% if teams %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Team Name</th>
+                                <th>Members</th>
+                                <th>Avg CGPA</th>
+                                <th>Avg Skills</th>
+                                <th>Skill Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in team_stats %}
+                            <tr>
+                                <td>{{ stat.team.name }}</td>
+                                <td>{{ stat.member_count }}</td>
+                                <td>{{ stat.avg_cgpa }}</td>
+                                <td>{{ stat.avg_skills }}</td>
+                                <td>{{ stat.skill_balance }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>No teams formed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Team Details</h5>
+            </div>
+            <div class="card-body">
+                {% if team_stats %}
+                {% for stat in team_stats %}
+                <div class="mb-4">
+                    <h6>{{ stat.team.name }}</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Year</th>
+                                    <th>CGPA</th>
+                                    <th>Comm</th>
+                                    <th>Teamwork</th>
+                                    <th>Leadership</th>
+                                    <th>Career Plan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in stat.members %}
+                                <tr>
+                                    <td>{{ member.user.name }}</td>
+                                    <td>{{ member.roll }}</td>
+                                    <td>{{ member.year_of_study or 'N/A' }}</td>
+                                    <td>{{ "%.2f"|format(member.cgpa) }}</td>
+                                    <td>{{ member.comm }}</td>
+                                    <td>{{ member.teamwork }}</td>
+                                    <td>{{ member.leadership }}</td>
+                                    <td>{{ member.career_plan or 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No teams formed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 no-print">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('main.print_dashboard') }}" class="btn btn-primary">Print Dashboard</a>
+            <button onclick="window.print()" class="btn btn-success">Print This Report</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

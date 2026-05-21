@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Upload Course Catalog</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>File Requirements:</h5>
+                    <ul>
+                        <li><strong>File formats:</strong> CSV or Excel (.xlsx)</li>
+                        <li><strong>Allowed columns:</strong> Title, URL, Short Intro, Category, Sub-Category, Course Type, Language, Subtitle Languages, Skills, Instructors, Rating, Number of viewers, Duration, Site</li>
+                        <li><strong>Extra columns:</strong> Will be automatically removed</li>
+                        <li><strong>File size:</strong> Up to 32MB supported</li>
+                    </ul>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select File</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv,.xlsx" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Upload Courses</button>
+                    </div>
+                </form>
+                
+                <div class="mt-4">
+                    <h6>Example Format:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>URL</th>
+                                    <th>Category</th>
+                                    <th>Skills</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Python Programming</td>
+                                    <td>https://example.com</td>
+                                    <td>Programming</td>
+                                    <td>Python, Programming</td>
+                                    <td>4.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

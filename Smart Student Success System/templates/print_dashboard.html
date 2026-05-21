@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .card-header {
+            background-color: white !important;
+            border: none !important;
+        }
+    }
+</style>
+
+<div class="row no-print">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Print Dashboard</h2>
+            <button onclick="window.print()" class="btn btn-primary">Print Report</button>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Team Details</h5>
+            </div>
+            <div class="card-body">
+                {% if teams %}
+                {% for team in teams %}
+                <div class="mb-4">
+                    <h6>{{ team.name }}</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Year</th>
+                                    <th>CGPA</th>
+                                    <th>Comm</th>
+                                    <th>Teamwork</th>
+                                    <th>Leadership</th>
+                                    <th>Career Plan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for membership in team.memberships %}
+                                <tr>
+                                    <td>{{ membership.student.user.name }}</td>
+                                    <td>{{ membership.student.roll }}</td>
+                                    <td>{{ membership.student.year_of_study or 'N/A' }}</td>
+                                    <td>{{ membership.student.cgpa or 'N/A' }}</td>
+                                    <td>{{ membership.student.comm }}</td>
+                                    <td>{{ membership.student.teamwork }}</td>
+                                    <td>{{ membership.student.leadership }}</td>
+                                    <td>{{ membership.student.career_plan or 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No teams formed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

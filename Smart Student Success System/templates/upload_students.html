@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Upload Students CSV</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>CSV Requirements:</h5>
+                    <ul>
+                        <li><strong>Required columns:</strong> Roll Number, Name, Year Of Study, Technical Skills, Communication, Team work, Leadership, Career Plan, Experiences, CGPA</li>
+                        <li><strong>Roll Number:</strong> Unique identifier for student login</li>
+                        <li><strong>Communication/Team work/Leadership:</strong> Values should be "beginner", "intermediate", or "advanced"</li>
+                        <li><strong>Technical Skills:</strong> Comma-separated skills (use "nil" if none)</li>
+                        <li><strong>CGPA:</strong> Numeric values (missing values will be treated as 0)</li>
+                        <li><strong>Default Password:</strong> All students will have password "student123" (can be changed in profile)</li>
+                        <li><strong>Missing values:</strong> Any missing data will be processed and set to default values</li>
+                    </ul>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select CSV or Excel File</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv,.xlsx" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Upload Students</button>
+                    </div>
+                </form>
+                
+                <div class="alert alert-success mt-3">
+                    <h6>Course Data Auto-Loading:</h6>
+                    <p class="mb-0">If you have a course file named <code>courses.xlsx</code> or <code>courses.csv</code> in the uploads folder, it will be automatically loaded when you visit the Teacher Dashboard.</p>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Example CSV/Excel Format:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Year Of Study</th>
+                                    <th>Technical Skills</th>
+                                    <th>Communication</th>
+                                    <th>Team work</th>
+                                    <th>Leadership</th>
+                                    <th>Career Plan</th>
+                                    <th>Experiences</th>
+                                    <th>CGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CS001</td>
+                                    <td>John Doe</td>
+                                    <td>3</td>
+                                    <td>Python, JavaScript</td>
+                                    <td>intermediate</td>
+                                    <td>advanced</td>
+                                    <td>beginner</td>
+                                    <td>Software Engineer</td>
+                                    <td>2 years coding</td>
+                                    <td>8.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+Teacher Login 
+siva@gmail.com - 123456
+
+
+
+Students Login
+instance -> database.db -> users -> students roll number (Password - student123)

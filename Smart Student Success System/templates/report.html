@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+	<h3>Student Report - {{ student.user.name }}</h3>
+	<button class="btn btn-outline-secondary no-print" onclick="window.print()">Print</button>
+</div>
+<div class="row">
+	<div class="col-md-6">
+		<div class="card mb-3">
+			<div class="card-header">Profile</div>
+			<div class="card-body">
+				<p><strong>Year Of Study:</strong> {{ student.year_of_study }}</p>
+				<p><strong>Technical Skills:</strong> {{ student.technical_skills_raw }}</p>
+				<p><strong>Communication:</strong> {{ student.comm }}</p>
+				<p><strong>Team work:</strong> {{ student.teamwork }}</p>
+				<p><strong>Leadership:</strong> {{ student.leadership }}</p>
+				<p><strong>Career Plan:</strong> {{ student.career_plan }}</p>
+				<p><strong>CGPA:</strong> {{ '%.2f'|format(student.cgpa or 0) }}</p>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-6">
+		<div class="card mb-3">
+			<div class="card-header">Recommended Courses</div>
+			<div class="card-body">
+				{% for c in recommendations %}
+				<div class="mb-2">
+					<a href="{{ c.url }}" target="_blank">{{ c.title }}</a>
+					<div class="text-muted small">{{ c.short_intro }}</div>
+					<div class="small">Skills: {{ c.skills }}</div>
+					<div class="small">Category: {{ c.category }} / {{ c.sub_category }}</div>
+					<div class="small">Rating: {{ c.rating }} | Learners: {{ c.num_viewers }}</div>
+					<div class="small">Duration: {{ c.duration }} | Site: {{ c.site }}</div>
+				</div>
+				{% else %}
+				<p>No recommendations available. Ensure course catalog is uploaded.</p>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}
